@@ -16,7 +16,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-app = FastAPI(title="口腔健康咨询助手 - Day1 骨架")
+app = FastAPI(title="口腔健康咨询助手")
 
 # ---- 启动时加载索引与模型客户端;失败则接口返回明确错误 ----
 _INDEX_OK = False

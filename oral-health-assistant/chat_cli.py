@@ -25,7 +25,7 @@ def _setup_console():
 def main():
     _setup_console()
     print("=" * 60)
-    print("口腔健康咨询助手(Day1 最小闭环)")
+    print("口腔健康咨询助手")
     print("免责声明:本系统仅提供健康科普与就医指引,不构成诊断、治疗或处方建议。")
     print("输入 exit 或 退出 结束对话。")
     print("=" * 60)
