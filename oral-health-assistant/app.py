@@ -9,6 +9,7 @@ import embedder
 import generator
 import guardrails
 import retriever
+import store
 
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
@@ -19,13 +20,12 @@ app = FastAPI(title="口腔健康咨询助手 - Day1 骨架")
 
 # ---- 启动时加载索引与模型客户端;失败则接口返回明确错误 ----
 _INDEX_OK = False
-_CHUNKS: list[dict] = []
-_VECTORS: list[list[float]] = []
+_STORE = None
 _CLIENT = None
 try:
-    _CHUNKS, _VECTORS = embedder.load_index()
+    _STORE = store.get_store()
+    _INDEX_OK = _STORE.count() > 0
     _CLIENT = embedder.get_client()
-    _INDEX_OK = True
 except FileNotFoundError:
     print("提示:索引未建立,请先运行 python build_index.py")
 except RuntimeError as exc:
@@ -70,7 +70,7 @@ def chat(req: ChatRequest):
 
     # 2) 检索
     query_vector = embedder.embed_texts([message])[0]
-    results = retriever.search(query_vector, _CHUNKS, _VECTORS)
+    results = retriever.search(query_vector, _STORE)
 
     # 3) 生成 / 拒答
     if not results:

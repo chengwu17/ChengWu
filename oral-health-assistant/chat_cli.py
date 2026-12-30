@@ -11,6 +11,7 @@ import embedder
 import generator
 import guardrails
 import retriever
+import store
 
 
 def _setup_console():
@@ -29,7 +30,7 @@ def main():
     print("输入 exit 或 退出 结束对话。")
     print("=" * 60)
 
-    chunks, vectors = embedder.load_index()
+    st = store.get_store()
     client = embedder.get_client()
     history: list[dict] = []
 
@@ -54,7 +55,7 @@ def main():
 
         # 2) 检索:向量化问题 → 相似度 + 阈值 + Top-K
         query_vector = embedder.embed_texts([question])[0]
-        results = retriever.search(query_vector, chunks, vectors)
+        results = retriever.search(query_vector, st)
         if not results:
             print("\n助手 > 未检索到可靠依据。建议前往正规口腔医疗机构当面咨询,或换个问法。")
             continue

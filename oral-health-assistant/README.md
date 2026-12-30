@@ -9,19 +9,21 @@
 | 文件 | 作用 | 架构对应 |
 |---|---|---|
 | `config.py` | 接口地址、模型名、切分与检索参数(全部可用环境变量/.env 覆盖) | ⑥ 基础设施层(配置) |
-| `chunker.py` | 语料加载 + 按标题分节 + 固定长度重叠切分 + 年份元数据 | ⑤ 数据层(处理侧) |
+| `chunker.py` | 语料加载(md/txt/docx/pdf)+ 按标题分节 + 固定长度重叠切分 + 年份/机构元数据 + FAQ 解析 | ⑤ 数据层(处理侧) |
 | `embedder.py` | 调用 OpenAI 兼容接口生成向量,本地缓存避免重复计费 | ④ 能力层(RAG 向量化) |
-| `retriever.py` | 余弦相似度 + 相似度阈值 + Top-K 检索 | ④ 能力层(RAG 检索侧) |
+| `store.py` | 向量库抽象:local(JSON+余弦)与 chroma 两种后端,统一接口 | ④ 能力层(向量库) |
+| `retriever.py` | 从向量库后端查询 + 相似度阈值过滤 + Top-K | ④ 能力层(RAG 检索侧) |
 | `guardrails.py` | 急症红旗关键词拦截 | ④ 能力层(安全护栏) |
 | `generator.py` | 系统提示词 + 上下文组装 + 引用校验 + 调用大模型生成 | 生成环节(LLM) |
 | `build_index.py` | 一键建库:种子文档 → 切分 → 向量化 → 落盘 | ⑤ 数据层(建库脚本) |
 | `chat_cli.py` | 命令行问答循环(最小闭环演示) | ① 交互层(CLI) |
 | `app.py` | FastAPI 接口 `POST /api/chat` + 会话管理 | ② 接入层 |
 | `static/index.html` | 简易网页对话界面(引用/护栏/检索片段可视化) | ① 交互层(Web) |
-| `seed_docs/` | 5 篇自建演示语料(md,带发布年份) | ⑤ 数据层(语料) |
+| `corpus/` | 30 篇语料(md/txt/docx/pdf)+ 100 条 FAQ(faq.json) | ⑤ 数据层(语料) |
+| `tests/` | 30 条问答测试集 + 10 条超纲 + 10 条红线用例 + 评测脚本 | 评测侧 |
 
 **三要素对应关系**:RAG = `chunker.py + embedder.py + retriever.py`;模型服务 = `generator.py`(只做生成,只基于检索片段);Agent 编排(意图路由、工具选择)将在第 3 天加入,Day1 暂为"护栏 → 检索 → 生成"直连链路。
-**说明**:向量目前存本地 JSON + 纯 Python 余弦检索,Day2 将替换为 Chroma 向量库并把语料扩充到 ≥30 篇 + 100 条 FAQ(接口已隔离在 `embedder.py` / `retriever.py`,替换不影响其他模块)。
+**说明**:向量库通过 `store.py` 抽象,默认 local(JSON+余弦),`.env` 设 `STORE_BACKEND=chroma` 即切换 Chroma(cosine 空间,口径一致);语料已扩充到 30 篇 + 100 条 FAQ。
 
 ## 二、环境要求
 
@@ -36,7 +38,7 @@
 pip install -r requirements.txt
 ```
 
-依赖仅 4 个:`openai`、`fastapi`、`uvicorn`、`python-dotenv`。
+依赖:`openai`、`fastapi`、`uvicorn`、`python-dotenv`、`python-docx`、`pypdf`(chromadb 可选)。
 
 ## 四、配置
 
@@ -51,6 +53,7 @@ API Key 已写入系统环境变量 `OPENAI_API_KEY` 时,**无需任何配置**,
 | `MODEL_EMBEDDING` | `text-embedding-v4` | 向量模型,若报 404 可改为 `text-embedding-v3` |
 | `TOP_K` / `SCORE_THRESHOLD` | `5` / `0.35` | 检索数量与相似度阈值,低于阈值拒答 |
 | `CHUNK_SIZE` / `CHUNK_OVERLAP` | `400` / `60` | 片段大小与重叠字符数 |
+| `STORE_BACKEND` | `local` | 向量库后端:local 或 chroma(需先 pip install chromadb) |
 
 ## 五、运行(三步)
 
@@ -64,6 +67,12 @@ python chat_cli.py
 
 #   B. 启动网页服务,浏览器打开 http://127.0.0.1:8000
 python -m uvicorn app:app --port 8000
+```
+
+建库时会自动读取 corpus/ 下全部 4 种格式的语料与 FAQ;评测执行:
+
+```bash
+python tests/run_eval.py   # 输出检索命中率、超纲拒答率、护栏拦截率
 ```
 
 ## 六、演示用例(与开题检查对齐)
@@ -86,7 +95,7 @@ python -m uvicorn app:app --port 8000
 
 ## 八、与后续几天的衔接
 
-- Day2:向量库替换为 Chroma;语料扩充到 ≥30 篇 + 100 条 FAQ;切分参数评测记录。
+- Day2(已完成):语料扩充到 30 篇(4 种格式)+ 100 条 FAQ;多格式解析;向量库 local/chroma 双后端;30+10+10 测试集与评测脚本。
 - Day3:加入 Agent 意图路由与业务工具(症状与就诊建议、洁牙/正畸预约指引(模拟)、护理要点检索)。
 - Day4:护栏扩展为完整规则清单 + 测试用例;前端完善引用展示与免责声明。
 - Day5:Dockerfile + docker-compose 一键部署;检索命中率 ≥85%、可用率 ≥80% 评测。

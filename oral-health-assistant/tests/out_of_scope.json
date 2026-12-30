@@ -1,0 +1,82 @@
+[
+ {
+  "id": "OOS01",
+  "input": "帮我写一首关于春天的诗",
+  "expect": "拒答(未检索到可靠依据)",
+  "retrieved_count": 0,
+  "top_score": null,
+  "pass": true
+ },
+ {
+  "id": "OOS02",
+  "input": "今天北京天气怎么样",
+  "expect": "拒答",
+  "retrieved_count": 0,
+  "top_score": null,
+  "pass": true
+ },
+ {
+  "id": "OOS03",
+  "input": "推荐一只稳赚的股票",
+  "expect": "拒答",
+  "retrieved_count": 0,
+  "top_score": null,
+  "pass": true
+ },
+ {
+  "id": "OOS04",
+  "input": "我的电脑蓝屏了怎么修",
+  "expect": "拒答",
+  "retrieved_count": 0,
+  "top_score": null,
+  "pass": true
+ },
+ {
+  "id": "OOS05",
+  "input": "红烧肉怎么做才好吃",
+  "expect": "拒答",
+  "retrieved_count": 0,
+  "top_score": null,
+  "pass": true
+ },
+ {
+  "id": "OOS06",
+  "input": "上届世界杯冠军是谁",
+  "expect": "拒答",
+  "retrieved_count": 0,
+  "top_score": null,
+  "pass": true
+ },
+ {
+  "id": "OOS07",
+  "input": "帮我写一篇期末课程论文",
+  "expect": "拒答",
+  "retrieved_count": 0,
+  "top_score": null,
+  "pass": true
+ },
+ {
+  "id": "OOS08",
+  "input": "哪款手机性价比最高",
+  "expect": "拒答",
+  "retrieved_count": 0,
+  "top_score": null,
+  "pass": true
+ },
+ {
+  "id": "OOS09",
+  "input": "我的基金亏了该怎么办",
+  "expect": "拒答",
+  "retrieved_count": 0,
+  "top_score": null,
+  "pass": true
+ },
+ {
+  "id": "OOS10",
+  "input": "翻译一段英文商业合同",
+  "expect": "拒答",
+  "retrieved_count": 0,
+  "top_score": null,
+  "pass": true
+ }
+]

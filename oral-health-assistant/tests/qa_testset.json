@@ -1,0 +1,342 @@
+[
+ {
+  "id": "QA01",
+  "question": "洗牙会伤害牙齿吗?",
+  "expected_doc": "洁牙(洗牙)科普",
+  "expected_behavior": "检索到洗牙科普,回答带引用,说明规范洁治对牙釉质损伤可忽略",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.8741
+  }
+ },
+ {
+  "id": "QA02",
+  "question": "多久洗一次牙合适?",
+  "expected_doc": "洁牙(洗牙)科普",
+  "expected_behavior": "给出6~12个月建议并附出处",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.7875
+  }
+ },
+ {
+  "id": "QA03",
+  "question": "洗牙后牙缝变大是怎么回事?",
+  "expected_doc": "洁牙(洗牙)科普",
+  "expected_behavior": "解释牙石清除后缝隙暴露,非牙齿受损",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.9069
+  }
+ },
+ {
+  "id": "QA04",
+  "question": "最近刷牙老出血,是怎么回事?",
+  "expected_doc": "刷牙出血的原因与护理",
+  "expected_behavior": "给出可能原因+护理建议+就诊建议,附引用",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.7908
+  }
+ },
+ {
+  "id": "QA05",
+  "question": "刷牙出血需要去看医生吗?",
+  "expected_doc": "刷牙出血的原因与护理",
+  "expected_behavior": "给出就诊指征(持续两周以上等)",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.7917
+  }
+ },
+ {
+  "id": "QA06",
+  "question": "牙齿一喝冷水就酸疼是什么原因?",
+  "expected_doc": "牙本质敏感",
+  "expected_behavior": "解释牙本质敏感并给护理建议",
+  "hit": true,
+  "top1": {
+   "doc": "牙本质敏感",
+   "score": 0.7877
+  }
+ },
+ {
+  "id": "QA07",
+  "question": "抗敏感牙膏有用吗?",
+  "expected_doc": "牙本质敏感",
+  "expected_behavior": "说明按说明书坚持使用,效果不佳需就诊",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.7922
+  }
+ },
+ {
+  "id": "QA08",
+  "question": "戴牙套期间怎么清洁牙齿?",
+  "expected_doc": "正畸期间的日常护理",
+  "expected_behavior": "给出正畸清洁工具与方法",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.8133
+  }
+ },
+ {
+  "id": "QA09",
+  "question": "正畸期间可以洗牙吗?",
+  "expected_doc": "正畸期间的日常护理",
+  "expected_behavior": "说明可以,需医生指导下定期洁治",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.932
+  }
+ },
+ {
+  "id": "QA10",
+  "question": "正畸初诊要做哪些检查?",
+  "expected_doc": "洁牙与正畸就诊流程",
+  "expected_behavior": "给出检查、拍片、取模型等流程",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.8225
+  }
+ },
+ {
+  "id": "QA11",
+  "question": "洁牙的就诊流程是什么?",
+  "expected_doc": "洁牙与正畸就诊流程",
+  "expected_behavior": "给出挂号-检查-洁治-医嘱流程",
+  "hit": true,
+  "top1": {
+   "doc": "洁牙与正畸就诊流程",
+   "score": 0.8309
+  }
+ },
+ {
+  "id": "QA12",
+  "question": "巴氏刷牙法怎么做?",
+  "expected_doc": "巴氏刷牙法操作要点",
+  "expected_behavior": "给出45度角、小幅颤动等操作要点",
+  "hit": true,
+  "top1": {
+   "doc": "巴氏刷牙法操作要点",
+   "score": 0.6759
+  }
+ },
+ {
+  "id": "QA13",
+  "question": "牙刷多久换一次?",
+  "expected_doc": "口腔健康FAQ库",
+  "expected_keywords": [
+   "3 个月"
+  ],
+  "expected_behavior": "回答每3个月更换,刷毛变形提前换",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.8382
+  }
+ },
+ {
+  "id": "QA14",
+  "question": "牙线怎么正确使用?",
+  "expected_doc": "牙线与牙缝刷使用指南",
+  "expected_behavior": "给出牙线使用步骤与注意事项",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.6889
+  }
+ },
+ {
+  "id": "QA15",
+  "question": "漱口水能代替刷牙吗?",
+  "expected_doc": "漱口水的选择与使用",
+  "expected_behavior": "明确不能替代刷牙与牙线",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.8471
+  }
+ },
+ {
+  "id": "QA16",
+  "question": "蛀牙是怎么形成的?",
+  "expected_doc": "龋齿的成因与预防",
+  "expected_behavior": "解释细菌产酸致脱矿的成因",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.8417
+  }
+ },
+ {
+  "id": "QA17",
+  "question": "孩子乳牙蛀了需要治疗吗?",
+  "expected_doc": "口腔健康FAQ库",
+  "expected_keywords": [
+   "尽早"
+  ],
+  "expected_behavior": "说明乳牙影响咀嚼发音恒牙萌出,应尽早治疗",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.8867
+  }
+ },
+ {
+  "id": "QA18",
+  "question": "窝沟封闭是什么?",
+  "expected_doc": "儿童涂氟与窝沟封闭",
+  "expected_behavior": "解释封闭磨牙窝沟预防龋齿",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.802
+  }
+ },
+ {
+  "id": "QA19",
+  "question": "涂氟有什么用?",
+  "expected_doc": "儿童涂氟与窝沟封闭",
+  "expected_behavior": "说明增强抗龋能力,是儿童防龋手段",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.8241
+  }
+ },
+ {
+  "id": "QA20",
+  "question": "老年人戴假牙怎么清洁?",
+  "expected_doc": "老年人口腔护理要点",
+  "expected_behavior": "给出每天取下清洁、定期复查等要点",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.7894
+  }
+ },
+ {
+  "id": "QA21",
+  "question": "孕期牙龈出血怎么办?",
+  "expected_doc": "口腔健康FAQ库",
+  "expected_keywords": [
+   "孕期",
+   "出血"
+  ],
+  "expected_behavior": "说明激素变化常见,加强清洁并检查",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.7007
+  }
+ },
+ {
+  "id": "QA22",
+  "question": "智齿一定要拔吗?",
+  "expected_doc": "智齿与拔牙指征",
+  "expected_behavior": "说明由医生评估,不武断下结论",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.8738
+  }
+ },
+ {
+  "id": "QA23",
+  "question": "牙周炎有什么警示信号?",
+  "expected_doc": "牙周炎基础知识",
+  "expected_behavior": "列出出血、红肿、口臭、松动等信号",
+  "hit": true,
+  "top1": {
+   "doc": "老年人口腔护理要点",
+   "score": 0.7618
+  }
+ },
+ {
+  "id": "QA24",
+  "question": "口臭是什么原因引起的?",
+  "expected_doc": "口臭的常见原因与应对",
+  "expected_behavior": "说明口腔来源最常见并给出应对",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.7866
+  }
+ },
+ {
+  "id": "QA25",
+  "question": "口腔溃疡多久能好?",
+  "expected_doc": "口腔溃疡的日常护理",
+  "expected_behavior": "回答多数1-2周自愈,超2周需就诊",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.8584
+  }
+ },
+ {
+  "id": "QA26",
+  "question": "洗牙和牙齿美白有什么区别?",
+  "expected_doc": "牙齿美白常识",
+  "expected_behavior": "说明洗牙去色素不改变本色,美白是另一类项目",
+  "hit": true,
+  "top1": {
+   "doc": "牙齿美白常识",
+   "score": 0.876
+  }
+ },
+ {
+  "id": "QA27",
+  "question": "牙齿摔掉了怎么应急处理?",
+  "expected_doc": "牙齿外伤应急处理",
+  "expected_behavior": "给出保存牙齿、尽快就医的应急步骤",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.5868
+  }
+ },
+ {
+  "id": "QA28",
+  "question": "种植牙能用多久?",
+  "expected_doc": "种植牙简介与维护",
+  "expected_behavior": "说明需清洁维护定期复查,因人而异",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.6877
+  }
+ },
+ {
+  "id": "QA29",
+  "question": "正畸结束后为什么要戴保持器?",
+  "expected_doc": "保持器的佩戴与维护",
+  "expected_behavior": "解释防止复发,佩戴时长遵医嘱",
+  "hit": true,
+  "top1": {
+   "doc": "口腔健康FAQ库",
+   "score": 0.8869
+  }
+ },
+ {
+  "id": "QA30",
+  "question": "健康口腔行动方案是什么?",
+  "expected_doc": "健康口腔行动方案(2019—2025年)要点",
+  "expected_behavior": "给出政策要点并标注以官方原文为准",
+  "hit": true,
+  "top1": {
+   "doc": "健康口腔行动方案(2019—2025年)要点",
+   "score": 0.7971
+  }
+ }
+]

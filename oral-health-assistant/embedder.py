@@ -1,5 +1,4 @@
-"""向量化:调用 OpenAI 兼容接口生成向量,结果缓存到 data/(避免重复调用计费)。"""
-import json
+"""向量化:调用 OpenAI 兼容接口生成向量(缓存与存储由 store.py 负责)。"""
 import time
 
 from openai import OpenAI
@@ -35,21 +34,3 @@ def embed_texts(texts: list[str], batch_size: int = 8, retries: int = 2) -> list
                     ) from exc
                 time.sleep(2 * (attempt + 1))
     return vectors
-
-
-def save_index(chunks: list[dict], vectors: list[list[float]]) -> None:
-    """把片段与向量落盘到 data/。"""
-    config.DATA_DIR.mkdir(parents=True, exist_ok=True)
-    config.CHUNKS_PATH.write_text(
-        json.dumps(chunks, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
-    config.VECTORS_PATH.write_text(json.dumps(vectors, ensure_ascii=False), encoding="utf-8")
-
-
-def load_index() -> tuple[list[dict], list[list[float]]]:
-    """读取已建好的索引;不存在时抛出提示。"""
-    if not config.CHUNKS_PATH.exists() or not config.VECTORS_PATH.exists():
-        raise FileNotFoundError("索引不存在,请先运行 python build_index.py 完成建库。")
-    chunks = json.loads(config.CHUNKS_PATH.read_text(encoding="utf-8"))
-    vectors = json.loads(config.VECTORS_PATH.read_text(encoding="utf-8"))
-    return chunks, vectors

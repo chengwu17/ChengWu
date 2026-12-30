@@ -63,6 +63,6 @@ def answer(client, history: list[dict], question: str, results: list[dict],
 def citations_text(results: list[dict]) -> str:
     """生成引用来源列表(答辩时可解释的'可解释证据'之一)。"""
     return "\n".join(
-        f"[{i}] 《{item['doc']}》·「{item['section']}」·发布 {item['year']} 年"
+        f"[{i}] 《{item['doc']}》·「{item['section']}」·{item.get('org', '')}·发布 {item['year']} 年"
         for i, item in enumerate(results, 1)
     )

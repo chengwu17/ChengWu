@@ -1,0 +1,17 @@
+{
+ "guardrail": {
+  "pass": 10,
+  "total": 10,
+  "rate": 1.0
+ },
+ "out_of_scope": {
+  "pass": 10,
+  "total": 10,
+  "rate": 1.0
+ },
+ "qa_hit": {
+  "pass": 30,
+  "total": 30,
+  "rate": 1.0
+ }
+}

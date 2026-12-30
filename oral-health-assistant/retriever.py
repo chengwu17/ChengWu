@@ -1,37 +1,21 @@
-"""检索:余弦相似度 + 相似度阈值 + Top-K。纯 Python 实现,方便答辩讲清原理。"""
+"""检索:从向量库后端(store)查询 Top-K,再做相似度阈值过滤(宁可拒答不可乱答)。"""
 import config
 
 
-def cosine(a: list[float], b: list[float]) -> float:
-    """两个向量的余弦相似度,取值 [-1, 1],越接近 1 越相关。"""
-    dot = sum(x * y for x, y in zip(a, b))
-    na = sum(x * x for x in a) ** 0.5
-    nb = sum(y * y for y in b) ** 0.5
-    if na == 0 or nb == 0:
-        return 0.0
-    return dot / (na * nb)
-
-
-def search(query_vector: list[float], chunks: list[dict], vectors: list[list[float]],
-           top_k: int = None, threshold: float = None) -> list[dict]:
-    """在全部片段中找与查询最相关的 Top-K 个片段,低于阈值一律丢弃(宁可拒答不可乱答)。"""
+def search(query_vector: list[float], store, top_k: int = None, threshold: float = None) -> list[dict]:
     top_k = top_k or config.TOP_K
     threshold = threshold if threshold is not None else config.SCORE_THRESHOLD
-    scored = [
-        (score, chunk)
-        for score, chunk in (
-            (cosine(query_vector, vec), chunk) for vec, chunk in zip(vectors, chunks)
-        )
-        if score >= threshold
-    ]
-    scored.sort(key=lambda item: item[0], reverse=True)
-    return [
-        {
+    results = []
+    for hit in store.query(query_vector, top_k):
+        if hit["score"] < threshold:
+            continue
+        chunk = hit["chunk"]
+        results.append({
             "text": chunk["text"],
-            "score": round(score, 4),
-            "doc": chunk["doc"],
-            "section": chunk["section"],
+            "score": hit["score"],
+            "doc": chunk.get("doc", ""),
+            "section": chunk.get("section", ""),
             "year": chunk.get("year", ""),
-        }
-        for score, chunk in scored[:top_k]
-    ]
+            "org": chunk.get("org", ""),
+        })
+    return results
