@@ -22,7 +22,7 @@ import tools
 INTENT_RULES = [
     ("oob", r"开药|开点|开个药|止痛药|处方|诊断一下|确诊|剂量|停药|加量|加倍"),
     ("assessment", r"自测|评估|问卷|量表|打分|测一测"),
-    ("tool_call", r"预约|挂号|号源|多少钱|费用|医保|流程|建议|看什么科|挂什么科|该不该|要不要拔|能洗吗|能拔吗|出血|牙龈|敏感|发酸|牙疼|疼痛|肿|溃疡|口臭|智齿"),
+    ("tool_call", r"预约|挂号|号源|多少钱|费用|医保|流程|建议|看什么科|挂什么科|该不该|要不要拔|能洗吗|能拔吗|出血|牙龈|敏感|发酸|牙疼|疼痛|肿|溃疡|口臭|智齿|护理|清洁|牙套|正畸|矫正|托槽|保持器|洁牙"),
     ("chitchat", r"^(你好|您好|hi|hello|在吗|谢谢|感谢|再见|你是谁|你是谁呀)"),
     ("kb_qa", r""),
 ]
@@ -52,6 +52,18 @@ def classify_intent(message: str):
             if m:
                 return intent, m.group(0)
     return "kb_qa", "默认"
+
+
+def plan_for(message: str) -> list[str]:
+    """按输入决定工具链(与 classify_intent 配套,可测试):
+    预约类 booking→kb;护理类 care→kb;症状/就诊建议类 advise→care→kb;其余 kb。"""
+    if re.search(r"预约|挂号|号源|多少钱|费用|流程", message):
+        return ["booking", "kb"]
+    if re.search(r"护理|清洁|牙套|正畸|矫正|托槽|保持器", message):
+        return ["care", "kb"]
+    if re.search(r"出血|牙龈|敏感|发酸|牙疼|疼痛|肿|溃疡|口臭|智齿|洗牙|洁牙|建议|看什么科|挂什么科|该不该|要不要拔|能洗吗|能拔吗", message):
+        return ["advise", "care", "kb"]
+    return ["kb"]
 
 
 class Agent:
@@ -95,10 +107,7 @@ class Agent:
 
     # ---------- 工具调用路径(多步编排) ----------
     def _run_tools(self, message, history):
-        if re.search(r"预约|挂号|号源|多少钱|费用|流程", message):
-            plan = ["booking", "kb"]
-        else:
-            plan = ["advise", "care", "kb"]
+        plan = plan_for(message)
         results, tool_calls = {}, []
         for step in plan:
             ok, data, tc = self._safe_call(step, message)

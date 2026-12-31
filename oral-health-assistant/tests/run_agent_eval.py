@@ -85,6 +85,21 @@ def main():
     result["booking"] = {"pass": ok, "total": len(cases["booking_cases"])}
     print(f"预约指引规则通过率: {ok}/{len(cases['booking_cases'])} = {ok / len(cases['booking_cases']):.0%} (目标 100%)")
 
+    # 3.5) 工具调用演示提示词(离线:意图 + 工具链规划)
+    ok = 0
+    for c in cases.get("tool_demo_cases", []):
+        intent, hit = agent.classify_intent(c["input"])
+        plan = agent.plan_for(c["input"])
+        c["actual_intent"] = intent
+        c["actual_plan"] = plan
+        c["pass"] = (intent == c["expect_intent"] and plan == c["expect_plan"])
+        if c["pass"]:
+            ok += 1
+    total_demo = len(cases.get("tool_demo_cases", []))
+    if total_demo:
+        result["tool_demo"] = {"pass": ok, "total": total_demo}
+        print(f"工具调用演示提示词通过率: {ok}/{total_demo} = {ok / total_demo:.0%} (目标 100%)")
+
     # 4) 多步编排路径(在线:需索引与模型接口)
     ms = cases["multi_step"][0]
     try:

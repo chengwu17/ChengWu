@@ -11,6 +11,10 @@
   "pass": 3,
   "total": 3
  },
+ "tool_demo": {
+  "pass": 5,
+  "total": 5
+ },
  "multi_step": {
   "pass": 1,
   "total": 1

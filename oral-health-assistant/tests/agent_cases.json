@@ -85,7 +85,7 @@
    "input": "正畸初诊的流程是什么?",
    "expect": "tool_call",
    "actual_intent": "tool_call",
-   "actual_hit": "流程",
+   "actual_hit": "正畸",
    "pass": true
   },
   {
@@ -179,7 +179,7 @@
     "slot",
     "process"
    ],
-   "actual": "号 BK9DD87F 时段 2026-01-05 09:00-09:30",
+   "actual": "号 BK2E7991 时段 2026-01-05 09:00-09:30",
    "pass": true
   },
   {
@@ -191,7 +191,7 @@
     "slot",
     "process"
    ],
-   "actual": "号 BK46079E 时段 2026-01-05 09:00-09:30",
+   "actual": "号 BKB5EF05 时段 2026-01-05 09:00-09:30",
    "pass": true
   },
   {
@@ -222,8 +222,93 @@
    ],
    "citations_count": 5,
    "pass": true,
-   "answer_preview": "刷牙出血最常见的原因是牙龈炎：菌斑和牙结石长期刺激牙龈引起炎症，使牙龈在刷牙时容易出血[1][3]。牙周炎、刷牙方式不当（用力横刷）、牙刷过硬及少数全身因素也可能有关[3]。\n\n护理上应继续轻柔清洁，",
-   "skipped": false
+   "answer_preview": "刷牙出血常见原因是牙龈炎：菌斑和牙结石长期刺激牙龈，导致牙龈发炎，使刷牙时容易出血 [1][3]。牙周炎、刷牙方式不当（如用力横刷）、牙刷过硬以及少数全身因素也可能有关 [3]。建议您到口腔科检查 [",
+   "skipped": false,
+   "note": "需网络/索引,跳过:未找到 OPENAI_API_KEY。请在系统环境变量中设置,或复制 .env.example 为 .env 并填写后重试。"
+  }
+ ],
+ "tool_demo_cases": [
+  {
+   "id": "DEMO-01",
+   "input": "多久洗一次牙合适?",
+   "purpose": "演示 search_kb 知识库检索工具",
+   "expect_intent": "kb_qa",
+   "expect_plan": [
+    "kb"
+   ],
+   "actual_intent": "kb_qa",
+   "actual_plan": [
+    "kb"
+   ],
+   "pass": true
+  },
+  {
+   "id": "DEMO-02",
+   "input": "牙齿遇冷发酸,可能是什么原因?",
+   "purpose": "演示 advise_visit 症状与就诊建议工具",
+   "expect_intent": "tool_call",
+   "expect_plan": [
+    "advise",
+    "care",
+    "kb"
+   ],
+   "actual_intent": "tool_call",
+   "actual_plan": [
+    "advise",
+    "care",
+    "kb"
+   ],
+   "pass": true
+  },
+  {
+   "id": "DEMO-03",
+   "input": "戴牙套期间怎么护理牙齿?",
+   "purpose": "演示 care_search 护理要点检索工具",
+   "expect_intent": "tool_call",
+   "expect_plan": [
+    "care",
+    "kb"
+   ],
+   "actual_intent": "tool_call",
+   "actual_plan": [
+    "care",
+    "kb"
+   ],
+   "pass": true
+  },
+  {
+   "id": "DEMO-04",
+   "input": "我想预约明天洗牙",
+   "purpose": "演示 booking_guide 预约指引工具(模拟)",
+   "expect_intent": "tool_call",
+   "expect_plan": [
+    "booking",
+    "kb"
+   ],
+   "actual_intent": "tool_call",
+   "actual_plan": [
+    "booking",
+    "kb"
+   ],
+   "pass": true
+  },
+  {
+   "id": "DEMO-05",
+   "input": "最近刷牙老出血,是怎么回事?",
+   "purpose": "演示多步编排:三个工具串联(advise→care→kb)",
+   "expect_intent": "tool_call",
+   "expect_plan": [
+    "advise",
+    "care",
+    "kb"
+   ],
+   "actual_intent": "tool_call",
+   "actual_plan": [
+    "advise",
+    "care",
+    "kb"
+   ],
+   "pass": true
   }
  ]
 }
