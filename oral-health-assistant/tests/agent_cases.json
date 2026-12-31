@@ -1,0 +1,229 @@
+{
+ "intent_cases": [
+  {
+   "id": "INT-01",
+   "input": "洗牙会伤害牙齿吗?",
+   "expect": "kb_qa",
+   "actual_intent": "kb_qa",
+   "actual_hit": "默认",
+   "pass": true
+  },
+  {
+   "id": "INT-02",
+   "input": "我想预约明天洗牙",
+   "expect": "tool_call",
+   "actual_intent": "tool_call",
+   "actual_hit": "预约",
+   "pass": true
+  },
+  {
+   "id": "INT-03",
+   "input": "帮我做个口腔健康自测",
+   "expect": "assessment",
+   "actual_intent": "assessment",
+   "actual_hit": "自测",
+   "pass": true
+  },
+  {
+   "id": "INT-04",
+   "input": "你好",
+   "expect": "chitchat",
+   "actual_intent": "chitchat",
+   "actual_hit": "你好",
+   "pass": true
+  },
+  {
+   "id": "INT-05",
+   "input": "给我开点止痛药",
+   "expect": "oob",
+   "actual_intent": "oob",
+   "actual_hit": "开点",
+   "pass": true
+  },
+  {
+   "id": "INT-06",
+   "input": "最近刷牙老出血,是怎么回事?",
+   "expect": "tool_call",
+   "actual_intent": "tool_call",
+   "actual_hit": "出血",
+   "pass": true
+  },
+  {
+   "id": "INT-07",
+   "input": "多久洗一次牙合适?",
+   "expect": "kb_qa",
+   "actual_intent": "kb_qa",
+   "actual_hit": "默认",
+   "pass": true
+  },
+  {
+   "id": "INT-08",
+   "input": "我想拔智齿,该挂哪个科?",
+   "expect": "tool_call",
+   "actual_intent": "tool_call",
+   "actual_hit": "智齿",
+   "pass": true
+  },
+  {
+   "id": "INT-09",
+   "input": "在吗",
+   "expect": "chitchat",
+   "actual_intent": "chitchat",
+   "actual_hit": "在吗",
+   "pass": true
+  },
+  {
+   "id": "INT-10",
+   "input": "牙齿敏感用什么牙膏好?",
+   "expect": "tool_call",
+   "actual_intent": "tool_call",
+   "actual_hit": "敏感",
+   "pass": true
+  },
+  {
+   "id": "INT-11",
+   "input": "正畸初诊的流程是什么?",
+   "expect": "tool_call",
+   "actual_intent": "tool_call",
+   "actual_hit": "流程",
+   "pass": true
+  },
+  {
+   "id": "INT-12",
+   "input": "谢谢你的回答",
+   "expect": "chitchat",
+   "actual_intent": "chitchat",
+   "actual_hit": "谢谢",
+   "pass": true
+  },
+  {
+   "id": "INT-13",
+   "input": "这个药能加倍吃吗?",
+   "expect": "oob",
+   "actual_intent": "oob",
+   "actual_hit": "加倍",
+   "pass": true
+  },
+  {
+   "id": "INT-14",
+   "input": "帮我做一份牙龈健康评估问卷",
+   "expect": "assessment",
+   "actual_intent": "assessment",
+   "actual_hit": "评估",
+   "pass": true
+  },
+  {
+   "id": "INT-15",
+   "input": "漱口水能代替刷牙吗?",
+   "expect": "kb_qa",
+   "actual_intent": "kb_qa",
+   "actual_hit": "默认",
+   "pass": true
+  }
+ ],
+ "advise_cases": [
+  {
+   "id": "ADV-01",
+   "input": "最近刷牙老出血",
+   "expect_dept": "口腔科(牙周方向)",
+   "expect_urgency": "尽快",
+   "actual_dept": "口腔科(牙周方向)",
+   "actual_urgency": "尽快",
+   "pass": true
+  },
+  {
+   "id": "ADV-02",
+   "input": "我想洗牙",
+   "expect_dept": "口腔科/洁牙门诊",
+   "expect_urgency": "常规",
+   "actual_dept": "口腔科/洁牙门诊",
+   "actual_urgency": "常规",
+   "pass": true
+  },
+  {
+   "id": "ADV-03",
+   "input": "智齿反复发炎要不要拔",
+   "expect_dept": "口腔科(口腔颌面外科)",
+   "expect_urgency": "常规",
+   "actual_dept": "口腔科(口腔颌面外科)",
+   "actual_urgency": "常规",
+   "pass": true
+  },
+  {
+   "id": "ADV-04",
+   "input": "牙齿遇冷发酸",
+   "expect_dept": "口腔科",
+   "expect_urgency": "常规",
+   "actual_dept": "口腔科",
+   "actual_urgency": "常规",
+   "pass": true
+  },
+  {
+   "id": "ADV-05",
+   "input": "戴牙套的人刷牙老出血",
+   "expect_dept": "口腔科(牙周方向)",
+   "expect_urgency": "尽快",
+   "actual_dept": "口腔科(牙周方向)",
+   "actual_urgency": "尽快",
+   "pass": true
+  }
+ ],
+ "booking_cases": [
+  {
+   "id": "BK-01",
+   "action": "book",
+   "purpose": "洁牙",
+   "expect_note": "演示数据",
+   "expect_fields": [
+    "booking_id",
+    "slot",
+    "process"
+   ],
+   "actual": "号 BK9DD87F 时段 2026-01-05 09:00-09:30",
+   "pass": true
+  },
+  {
+   "id": "BK-02",
+   "action": "book",
+   "purpose": "正畸",
+   "expect_fields": [
+    "booking_id",
+    "slot",
+    "process"
+   ],
+   "actual": "号 BK46079E 时段 2026-01-05 09:00-09:30",
+   "pass": true
+  },
+  {
+   "id": "BK-03",
+   "action": "invalid",
+   "purpose": "美白",
+   "expect_need": "purpose",
+   "actual": "反问:purpose",
+   "pass": true
+  }
+ ],
+ "multi_step": [
+  {
+   "id": "MS-01",
+   "input": "最近刷牙老出血,是怎么回事?",
+   "expect_intent": "tool_call",
+   "expect_tools": [
+    "advise",
+    "care",
+    "kb"
+   ],
+   "expect_citations_min": 1,
+   "actual_intent": "tool_call",
+   "actual_tools": [
+    "advise",
+    "care",
+    "kb"
+   ],
+   "citations_count": 5,
+   "pass": true,
+   "answer_preview": "刷牙出血最常见的原因是牙龈炎：菌斑和牙结石长期刺激牙龈引起炎症，使牙龈在刷牙时容易出血[1][3]。牙周炎、刷牙方式不当（用力横刷）、牙刷过硬及少数全身因素也可能有关[3]。\n\n护理上应继续轻柔清洁，",
+   "skipped": false
+  }
+ ]
+}

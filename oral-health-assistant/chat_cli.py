@@ -12,6 +12,7 @@ import generator
 import guardrails
 import retriever
 import store
+import agent
 
 
 def _setup_console():
@@ -30,8 +31,7 @@ def main():
     print("输入 exit 或 退出 结束对话。")
     print("=" * 60)
 
-    st = store.get_store()
-    client = embedder.get_client()
+    ag = agent.Agent()
     history: list[dict] = []
 
     while True:
@@ -53,22 +53,21 @@ def main():
             print(guardrails.EMERGENCY_REPLY)
             continue
 
-        # 2) 检索:向量化问题 → 相似度 + 阈值 + Top-K
-        query_vector = embedder.embed_texts([question])[0]
-        results = retriever.search(query_vector, st)
-        if not results:
-            print("\n助手 > 未检索到可靠依据。建议前往正规口腔医疗机构当面咨询,或换个问法。")
-            continue
-
-        print("\n[检索片段]")
-        for i, item in enumerate(results, 1):
-            preview = item["text"][:60].replace("\n", " ")
-            print(f"  {i}. 相似度 {item['score']} 《{item['doc']}》「{item['section']}」:{preview}…")
-
-        # 3) 生成:只基于检索片段作答 + 引用校验
-        answer = generator.answer(client, history, question, results)
+        # 2) Agent 编排:意图路由 → 工具链 → 生成
+        res = ag.handle(question, history)
+        print(f"\n[意图:{res['intent_label']} 命中:{res['reason']}]")
+        if res["tool_calls"]:
+            trace = " → ".join(t["name"] for t in res["tool_calls"])
+            print(f"[工具调用链:{trace}]")
+        if res["retrieved"]:
+            print("[检索片段]")
+            for i, item in enumerate(res["retrieved"], 1):
+                preview = item["text"][:60].replace("\n", " ")
+                print(f"  {i}. 相似度 {item['score']} 《{item['doc']}》「{item['section']}」:{preview}…")
+        answer = res["answer"]
         print(f"\n助手 > {answer}")
-        print(f"\n引用来源:\n{generator.citations_text(results)}")
+        if res["citations"]:
+            print("\n引用来源:\n" + "\n".join(res["citations"]))
 
         # 4) 多轮上下文:保留最近 N 轮
         history.append({"role": "user", "content": question})

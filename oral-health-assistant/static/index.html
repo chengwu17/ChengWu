@@ -322,6 +322,12 @@ async function send(text) {
       bubble.classList.add('guardrail');
       addMeta('⚠️ 已触发急症护栏,本次未调用生成模型。', true);
     }
+    if (data.intent_label) {
+      addMeta('意图:' + data.intent_label + (data.reason && data.reason !== '默认' ? '(命中「' + data.reason + '」)' : ''));
+    }
+    if (data.tool_calls && data.tool_calls.length) {
+      addMeta('工具调用链:' + data.tool_calls.map(t => t.name).join(' → '));
+    }
     if (data.citations && data.citations.length) {
       addMeta('引用来源\n' + data.citations.join('\n'));
     }

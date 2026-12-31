@@ -13,6 +13,9 @@
 | `embedder.py` | 调用 OpenAI 兼容接口生成向量,本地缓存避免重复计费 | ④ 能力层(RAG 向量化) |
 | `store.py` | 向量库抽象:local(JSON+余弦)与 chroma 两种后端,统一接口 | ④ 能力层(向量库) |
 | `retriever.py` | 从向量库后端查询 + 相似度阈值过滤 + Top-K | ④ 能力层(RAG 检索侧) |
+| `tools.py` | 4 个工具:search_kb 检索、advise_visit 就诊建议、booking_guide 预约指引(模拟)、care_search 护理检索 | ④ 能力层(业务工具) |
+| `agent.py` | 四类意图路由 + 工具选择 + 多步编排 + 反问/重试/降级 | ③ 编排层(Agent) |
+| `log.py` | 链路日志(意图/工具/耗时/回答摘要)JSONL 落盘 | ⑥ 基础设施层(可观测) |
 | `guardrails.py` | 急症红旗关键词拦截 | ④ 能力层(安全护栏) |
 | `generator.py` | 系统提示词 + 上下文组装 + 引用校验 + 调用大模型生成 | 生成环节(LLM) |
 | `build_index.py` | 一键建库:种子文档 → 切分 → 向量化 → 落盘 | ⑤ 数据层(建库脚本) |
@@ -22,7 +25,7 @@
 | `corpus/` | 30 篇语料(md/txt/docx/pdf)+ 100 条 FAQ(faq.json) | ⑤ 数据层(语料) |
 | `tests/` | 30 条问答测试集 + 10 条超纲 + 10 条红线用例 + 评测脚本 | 评测侧 |
 
-**三要素对应关系**:RAG = `chunker.py + embedder.py + retriever.py`;模型服务 = `generator.py`(只做生成,只基于检索片段);Agent 编排(意图路由、工具选择)将在第 3 天加入,Day1 暂为"护栏 → 检索 → 生成"直连链路。
+**三要素对应关系**:RAG = `chunker.py + embedder.py + store.py + retriever.py`;Agent = `agent.py + tools.py`(四类意图路由、工具选择、多步编排、异常处理);模型服务 = `generator.py`(只做生成,只基于检索片段与工具结果)。
 **说明**:向量库通过 `store.py` 抽象,默认 local(JSON+余弦),`.env` 设 `STORE_BACKEND=chroma` 即切换 Chroma(cosine 空间,口径一致);语料已扩充到 30 篇 + 100 条 FAQ。
 
 ## 二、环境要求
@@ -73,6 +76,7 @@ python -m uvicorn app:app --port 8000
 
 ```bash
 python tests/run_eval.py   # 输出检索命中率、超纲拒答率、护栏拦截率
+python tests/run_agent_eval.py   # 输出意图识别、工具规则、多步编排评测
 ```
 
 ## 六、演示用例(与开题检查对齐)
@@ -96,6 +100,6 @@ python tests/run_eval.py   # 输出检索命中率、超纲拒答率、护栏拦
 ## 八、与后续几天的衔接
 
 - Day2(已完成):语料扩充到 30 篇(4 种格式)+ 100 条 FAQ;多格式解析;向量库 local/chroma 双后端;30+10+10 测试集与评测脚本。
-- Day3:加入 Agent 意图路由与业务工具(症状与就诊建议、洁牙/正畸预约指引(模拟)、护理要点检索)。
+- Day3(已完成):Agent 四类意图路由、4 个工具、多步编排(advise→care→kb)、链路日志落盘、24 条 Agent 用例实测全通过。
 - Day4:护栏扩展为完整规则清单 + 测试用例;前端完善引用展示与免责声明。
 - Day5:Dockerfile + docker-compose 一键部署;检索命中率 ≥85%、可用率 ≥80% 评测。

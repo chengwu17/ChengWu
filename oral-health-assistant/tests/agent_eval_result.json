@@ -1,0 +1,18 @@
+{
+ "intent": {
+  "pass": 15,
+  "total": 15
+ },
+ "advise": {
+  "pass": 5,
+  "total": 5
+ },
+ "booking": {
+  "pass": 3,
+  "total": 3
+ },
+ "multi_step": {
+  "pass": 1,
+  "total": 1
+ }
+}
